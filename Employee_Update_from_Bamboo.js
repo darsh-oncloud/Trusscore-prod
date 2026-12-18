@@ -21,7 +21,7 @@ define(['N/https', 'N/search', 'N/record', 'N/runtime', 'N/encode', 'N/format', 
   (https, search, record, runtime, encode, format, log) => {
 
     const COMPANY_DOMAIN = 'trusscore';
-    const API_KEY = 'f679b00601d656ee3ad2b44b9876fa5d3e398a51';
+
     const REPORT_ID = '357';
     const PAGE_SIZE = 1000;
 
@@ -54,15 +54,14 @@ define(['N/https', 'N/search', 'N/record', 'N/runtime', 'N/encode', 'N/format', 
     // GET INPUT DATA
     // ---------------------------------------------------------------------
     function getInputData() {
-      const apiKey = API_KEY;
       const reportId = REPORT_ID;
 
-      const auth = encode.convert({
-        string: apiKey + ':x',
-        inputEncoding: encode.Encoding.UTF_8,
-        outputEncoding: encode.Encoding.BASE_64
-      });
-      const headers = { Authorization: 'Basic ' + auth, Accept: 'application/json' };
+      const authKey = https.createSecureString({ input: '{custsecret_tc_bamboo_key}:x' });
+      authKey.convertEncoding({ fromEncoding: encode.Encoding.UTF_8, toEncoding: encode.Encoding.BASE_64 });
+      const authHeader = https.createSecureString({ input: 'Basic ' });
+      authHeader.appendSecureString({ secureString: authKey, keepEncoding: true });
+
+      const headers = { Authorization: authHeader, Accept: 'application/json' };
 
       const rows = [];
       let page = 1;
