@@ -103,18 +103,15 @@ function(search, sftp,record, https, url, runtime,encode,log) {
   log.debug({ title: 'shifttable', details: shifttable });
 
   var ArrayObject = [];
-  var apiKey = 'f679b00601d656ee3ad2b44b9876fa5d3e398a51';
   var reportId = 406;
 
-  // Securely encode API Key for Basic Auth
-  var encodedCreds = encode.convert({
-    string: apiKey + ':x',
-    inputEncoding: encode.Encoding.UTF_8,
-    outputEncoding: encode.Encoding.BASE_64
-  });
+  var authKey = https.createSecureString({ input: '{custsecret_tc_bamboo_key}:x' });
+  authKey.convertEncoding({ fromEncoding: encode.Encoding.UTF_8, toEncoding: encode.Encoding.BASE_64 });
+  var authHeader = https.createSecureString({ input: 'Basic ' });
+  authHeader.appendSecureString({ secureString: authKey, keepEncoding: true });
 
   var headers = {
-    Authorization: 'Basic ' + encodedCreds
+    Authorization: authHeader
   };
 
   var dataURL = 'https://api.bamboohr.com/api/gateway.php/trusscore/v1/reports/' + reportId + '?format=json';
