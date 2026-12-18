@@ -52,13 +52,9 @@ function(search, sftp,record, https, url, runtime,encode,log,file,https) {
 
      // if (bambooID == '343') {
 
-      var link = 'https://api.bamboohr.com/api/gateway.php/trusscore/v1/employees/'+ bambooID +'/photo/original'
-      var authKey = https.createSecureString({ input: '{custsecret_tc_bamboo_key}:x' });
-      authKey.convertEncoding({ fromEncoding: encode.Encoding.UTF_8, toEncoding: encode.Encoding.BASE_64 });
-      var authHeader = https.createSecureString({ input: 'Basic ' });
-      authHeader.appendSecureString({ secureString: authKey, keepEncoding: true });
+      var link = 'https://f679b00601d656ee3ad2b44b9876fa5d3e398a51:x@api.bamboohr.com/api/gateway.php/trusscore/v1/employees/'+ bambooID +'/photo/original'
 
-      var photoResp = https.get({ url: link, headers: { 'Authorization': authHeader } });
+      var photoResp = https.get({ url: link });
       log.debug('Photo Response', photoResp.body);
 
       var filename = empID;
